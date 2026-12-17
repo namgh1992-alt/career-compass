@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>선생님을 위한 자료 – 온투의 별빛 꿈 나침반</title>
+<meta name="description" content="온투의 별빛 꿈 나침반 앱과 함께 쓰는 진로 활동지 5종(PDF)과 수업 안내">
+<script>
+  (function(){ try{ if(localStorage.getItem('careerStar.skin')==='light') document.documentElement.classList.add('light'); }catch(e){} })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<meta property="og:title" content="온투의 별빛 꿈 나침반 – 나다운 길을 가리키는 진로 탐색">
+<meta property="og:image" content="assets/skin/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/skin/ui/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/skin/ui/apple-touch-icon.png">
+<style>
+.tgrid{display:grid;gap:12px;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:16px}
+@media (max-width:760px){ .tgrid{grid-template-columns:repeat(5,minmax(150px,1fr));overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory} .wsc{scroll-snap-align:start} }
+.wsc{display:flex;flex-direction:column;gap:6px;text-align:left;border:0;padding:10px;min-width:0;border-radius:20px;cursor:pointer;color:var(--ink);font:inherit;
+  background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.03)),var(--glass);border:1px solid var(--gline);transition:transform .2s}
+.wsc:hover,.wsc:focus-visible{transform:translateY(-4px);outline:2px solid var(--star);outline-offset:2px}
+.wsc img{width:100%;aspect-ratio:794/1123;height:auto;border-radius:10px;background:#fbfaf6;box-shadow:0 6px 18px rgba(5,8,40,.35)}
+.wsc .wn{font:calc(13px*var(--fs)) var(--head);color:var(--star)}
+.wsc .wt{font:calc(16px*var(--fs))/1.25 var(--head)}
+.wsc .wd{font-size:calc(11.5px*var(--fs));color:var(--dim);line-height:1.5}
+.flow{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:10px 0 0;padding:0;list-style:none;counter-reset:f}
+.flow li{counter-increment:f;padding:12px;border-radius:14px;background:rgba(15,18,64,.45);border:1px solid var(--gline);font-size:calc(14px*var(--fs));line-height:1.55}
+.flow li b{display:block;font:calc(16px*var(--fs)) var(--head);color:var(--star)}
+.flow li b::before{content:counter(f) "차시 · "}
+html.light .flow li{background:rgba(255,255,255,.55)}
+.pv{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(5,8,30,.72);padding:16px}
+.pv.show{display:flex}
+.pvbox{width:min(760px,100%);max-height:100%;display:flex;flex-direction:column;gap:10px;border-radius:22px;padding:14px;
+  background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04)),rgba(26,29,92,.92);border:1px solid var(--gline)}
+html.light .pvbox{background:rgba(255,255,255,.95)}
+.pvhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pvhead h2{margin:0;font-size:calc(22px*var(--fs))}
+.pvscroll{overflow:auto;border-radius:12px;background:#e9eaf0;flex:1 1 auto;min-height:0}
+.pvscroll img{display:block;width:100%;height:auto}
+.pvact{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.tip{font-size:calc(14px*var(--fs));color:var(--dim);line-height:1.7;padding-left:1.2em;margin:6px 0 0}
+</style>
+</head>
+<body data-view="main" class="teacherpage">
+<div class="bg" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html" title="메인으로"><img class="logo" src="assets/skin/ui/favicon-64.png" alt="" width="28" height="28"><span class="bt">온투의 별빛 꿈 나침반<small>나다운 길을 가리키는 진로 탐색</small></span></a>
+    <a class="ontumark" href="index.html" title="온투" aria-label="Copyright by 온투"><img class="om-full" src="assets/skin/ontu-mark.webp" alt="Copyright by 온투" width="140" height="28"><img class="om-em" src="assets/skin/ontu-emblem.webp" alt="온투" width="30" height="30"></a>
+    <a class="btn ghost sm" href="index.html"><img class="btnic" src="assets/skin/ui/n-home.webp" alt="">메인으로</a>
+  </header>
+
+  <section class="sky">
+    <p class="sub small">선생님을 위한 자료</p>
+    <h1>진로 활동지 5종</h1>
+    <p class="sub">앱으로 찾은 결과를 종이 위에 기록하고, 고민하고, 실천으로 이어 가는 활동지예요. 앱의 진행 순서에 맞춰 한 장씩 쓰도록 만들었어요. 모두 A4 한 장이에요.</p>
+    <div class="row" style="margin-top:12px"><a class="btn" href="teacher/sheets/활동지-5종-모음.pdf" download>5종 한 번에 PDF로 받기</a></div>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0">활동지 고르기</h2>
+    <p class="small sub">활동지를 누르면 크게 미리 보고, 아래 버튼으로 PDF를 받을 수 있어요.</p>
+    <div class="tgrid" id="tgrid"></div>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0">이렇게 수업해 보세요</h2>
+    <ol class="flow">
+      <li><b>나에게 묻기</b>활동지 1을 쓰며 좋아하는 것과 잘하는 것을 떠올리고, 여섯 별 가운데 나를 짐작해요. (20분)</li>
+      <li><b>나의 별 찾기</b>앱에서 36문항 검사를 하고 활동지 2에 결과와 육각형을 옮겨 그려요. 타로 카드에서 공감한 문장을 골라요.</li>
+      <li><b>갈래 길 걷기</b>갈래 질문을 따라가며 활동지 3에 고른 길과 까닭을 적고, 만난 직업 3개를 기록해요.</li>
+      <li><b>직업 비교</b>앱에서 직업 2~3개를 담아 비교하고, 활동지 4로 나만의 기준에 무게를 달아요.</li>
+      <li><b>실천 계획</b>앱의 '지금 해 볼 일'을 참고해 활동지 5에 이번 주·학기·1년 계획과 편지를 써요.</li>
+    </ol>
+    <h3>함께 지도할 때</h3>
+    <ul class="tip">
+      <li>검사 결과는 '지금의 흥미'일 뿐 정답이나 꼬리표가 아니라는 점을 먼저 이야기해 주세요.</li>
+      <li>앱은 이름이나 답을 어디에도 보내지 않아요. 학교 공용 기기라면 활동 뒤 메인 화면의 '이 기기 기록 지우기'를 눌러 주세요.</li>
+      <li>활동지 2의 '친구가 본 나의 별'은 서로 좋은 점을 말해 주는 짝 활동으로 쓰면 좋아요.</li>
+      <li>활동지 5는 한 학기 뒤 다시 꺼내 '다시 돌아보는 날'에 확인하면 성장 기록이 돼요.</li>
+      <li>공식 진로 검사가 필요하면 커리어넷 직업흥미검사·적성검사를 함께 안내해 주세요.</li>
+    </ul>
+  </section>
+  <footer>활동지는 학교 수업에서 자유롭게 인쇄해 쓸 수 있어요. 글꼴: 교육부·17개 시도교육청·KERIS 「학교안심 시간표」<p class="ontufoot"><img src="assets/skin/ontu-mark.webp" alt="Copyright by 온투" width="210" height="42"></p></footer>
+</div>
+
+<div class="pv" id="pv" role="dialog" aria-modal="true" aria-labelledby="pvt">
+  <div class="pvbox">
+    <div class="pvhead"><h2 id="pvt"></h2><button class="btn ghost sm" id="pvx" aria-label="미리보기 닫기">닫기</button></div>
+    <div class="pvscroll"><img id="pvimg" alt=""></div>
+    <div class="pvact"><a class="btn" id="pvdl" download>PDF로 다운로드</a></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var S = [
+    ['01-나에게-묻기','활동지 1','별을 찾기 전, 나에게 묻기','검사 전 · 좋아하는 것과 잘하는 것, 여섯 별 짐작하기, 꿈 직업 3가지'],
+    ['02-나의-별-기록장','활동지 2','나의 별 기록장','검사 후 · 결과 옮겨 적기, 육각형 그리기, 타로 카드 공감 문장'],
+    ['03-갈래-길-지도','활동지 3','갈래 길 지도','갈래 길 · 고른 길과 까닭 7단계, 만난 직업 카드 3장'],
+    ['04-직업-비교-저울','활동지 4','직업 비교 저울','직업 비교 · 나만의 기준 10가지에 중요도와 점수 매기기'],
+    ['05-실천-별자리-계획','활동지 5','실천 별자리 계획','실천 · 이번 주·학기·1년 계획, 1년 뒤 나에게 쓰는 편지']
+  ];
+  var base = 'teacher/sheets/활동지';
+  var grid = document.getElementById('tgrid');
+  grid.innerHTML = S.map(function(s,i){
+    return '<button class="wsc" data-i="'+i+'"><img src="'+base+s[0]+'-thumb.webp" alt="'+s[2]+' 미리보기" loading="lazy"><span class="wn">'+s[1]+'</span><span class="wt">'+s[2]+'</span><span class="wd">'+s[3]+'</span></button>';
+  }).join('');
+  var pv = document.getElementById('pv'), last = null;
+  function open(i){
+    var s = S[i]; last = document.activeElement;
+    document.getElementById('pvt').textContent = s[1]+' · '+s[2];
+    var img = document.getElementById('pvimg'); img.src = base+s[0]+'.webp'; img.alt = s[2]+' 전체 미리보기';
+    var dl = document.getElementById('pvdl'); dl.href = base+s[0]+'.pdf'; dl.setAttribute('download','별빛꿈나침반-활동지'+s[0]+'.pdf');
+    dl.textContent = s[1]+' PDF로 다운로드';
+    pv.classList.add('show'); document.getElementById('pvx').focus();
+  }
+  function close(){ pv.classList.remove('show'); if(last) last.focus(); }
+  grid.addEventListener('click', function(e){ var b = e.target.closest('.wsc'); if(b) open(+b.dataset.i); });
+  document.getElementById('pvx').onclick = close;
+  pv.addEventListener('click', function(e){ if(e.target===pv) close(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && pv.classList.contains('show')) close(); });
+})();
+</script>
+</body>
+</html>

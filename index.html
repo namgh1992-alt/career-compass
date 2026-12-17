@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>온투의 별빛 꿈 나침반 – 나다운 길을 가리키는 진로 탐색</title>
+<meta name="claude:search" content="초등 고학년부터 고등학생까지 쓰는 진로 탐색 웹앱입니다. 36문항 흥미유형 약식 검사로 나의 별을 찾고, 최대 7번의 갈래 질문으로 직업을 고른 뒤 하는 일과 AI 관련도를 살펴봅니다. 울트라마린 밤하늘에 별자리가 그려지는 천체 투영관 분위기의 화면이며, 기록은 기기 브라우저에만 저장됩니다.">
+<meta name="description" content="흥미유형 검사와 갈래 질문으로 나에게 맞는 직업을 찾아보는 진로 탐색 앱">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap">
+<script>
+  /* 화면 스킨(어두운/밝은) – 이 기기에만 저장 */
+  (function(){ try{ if(localStorage.getItem('careerStar.skin')==='light') document.documentElement.classList.add('light'); }catch(e){} })();
+</script>
+<link rel="stylesheet" href="assets/style.css">
+<meta property="og:title" content="온투의 별빛 꿈 나침반 – 나다운 길을 가리키는 진로 탐색">
+<meta property="og:image" content="assets/skin/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/skin/ui/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/skin/ui/apple-touch-icon.png">
+</head>
+<body data-view="main">
+<div class="bg" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="top">
+    <span class="brand"><img class="logo" src="assets/skin/ui/favicon-64.png" alt="" width="28" height="28"><span class="bt">온투의 별빛 꿈 나침반<small>나다운 길을 가리키는 진로 탐색</small></span></span>
+    <a class="ontumark" href="index.html" title="온투" aria-label="Copyright by 온투"><img class="om-full" src="assets/skin/ontu-mark.webp" alt="Copyright by 온투" width="140" height="28"><img class="om-em" src="assets/skin/ontu-emblem.webp" alt="온투" width="30" height="30"></a>
+    <button class="btn ghost sm skinbtn" id="skinBtn" type="button" aria-pressed="false"></button>
+  </header>
+
+  <section class="sky hero">
+    <div class="hero-text">
+    <h1>별에게 묻는<br>나의 꿈 직업</h1>
+    <p class="sub">36개의 질문으로 나를 비추는 별을 찾고, 갈래 길을 따라 1,593개 직업 중 나와 닮은 직업을 만나요.</p>
+    </div>
+    <div class="hero-map-wrap">
+    <svg class="hero-map" id="map" viewBox="-6 -26 352 290" role="img" aria-label="여섯 별로 이루어진 별자리. 별을 누르면 설명이 나와요."></svg>
+    </div>
+    <div class="starinfo hero-info" id="starInfo" aria-live="polite"><b>여섯 개의 별</b><p class="sub small">별을 눌러서 어떤 별인지 살펴보세요. 검사가 끝나면 나를 비추는 별을 알려 줄게요.</p></div>
+    <div class="hero-act">
+    <div class="choices" style="margin-top:18px">
+      <button class="btn block" id="startBtn">별자리 여행 시작하기</button>
+      <button class="btn ghost block hidden" id="resumeBtn">하던 곳부터 이어서 하기</button>
+    </div>
+    <p class="small sub center" id="statusLine" style="margin-top:10px"></p>
+    </div>
+    <button class="cg-banner" id="catalogBtn" type="button" aria-haspopup="dialog">
+      <span class="cg-bpics" aria-hidden="true"><img src="assets/skin/fam/F02.webp" alt=""><img src="assets/skin/fam/F07.webp" alt=""><img src="assets/skin/fam/F17.webp" alt=""><img src="assets/skin/fam/F22.webp" alt=""></span>
+      <span class="cg-btext"><b>직업 도감</b><span>53갈래 1,593개 직업을 바둑판으로 둘러봐요</span></span>
+      <span class="cg-arrow" aria-hidden="true">›</span>
+    </button>
+  </section>
+  <div class="duo">
+
+  <section class="card">
+    <h2>세 단계로 찾아가요</h2>
+    <div class="steps">
+      <div><img class="stepic" src="assets/skin/ui/n-star.webp" alt=""><p><b>나의 별 찾기</b><br><span class="sub">36문항 흥미유형 검사, 5분쯤 걸려요</span></p></div>
+      <div><img class="stepic" src="assets/skin/ui/n-shoot.webp" alt=""><p><b>갈래 길 따라가기</b><br><span class="sub">2~4개 중 하나를 고르는 질문을 최대 7번 해요</span></p></div>
+      <div><img class="stepic" src="assets/skin/ui/n-home.webp" alt=""><p><b>직업 살펴보기</b><br><span class="sub">하는 일, 하루 일과, AI와의 관계, 지금 해 볼 수 있는 일</span></p></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>내 정보는 어디에도 보내지 않아요</h2>
+    <p class="notice">이름, 학교, 답변 같은 정보를 서버로 보내거나 모으지 않아요. 답변은 결과를 계산하려고 <b>지금 쓰는 이 기기의 브라우저에만</b> 저장돼요. 학교 공용 기기라면 다 쓴 뒤 꼭 지워 주세요.</p>
+    <button class="btn danger block" id="clearBtn" style="margin-top:16px">이 기기 기록 지우기</button>
+  </section>
+
+  </div>
+  <a class="teacherlink" href="teacher.html"><span aria-hidden="true">📚</span> 선생님을 위한 자료 <small>진로 활동지 5종 · 수업 안내</small></a>
+  <footer>이 검사는 진로 탐색을 돕는 약식 검사예요. 공식 직업흥미검사(커리어넷 등)를 대신하지 않아요.
+    <p class="fontcredit">이 앱에는 교육부·17개 시도교육청·한국교육학술정보원(KERIS)의 「학교안심 시간표」 글꼴이 사용되었습니다.</p><p class="ontufoot"><img src="assets/skin/ontu-mark.webp" alt="Copyright by 온투" width="210" height="42"></p></footer>
+</div>
+
+<div class="modal" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="card">
+    <img class="guideimg modalimg" src="assets/skin/ui/guide-broom.webp" alt="">
+    <h2 id="mTitle">기록을 지울까요?</h2>
+    <p class="sub">이 기기에 저장된 검사 답변, 갈래 선택, 담아 둔 직업이 모두 지워지고 되돌릴 수 없어요.</p>
+    <div class="row" style="margin-top:16px">
+      <button class="btn ghost" id="cancelClear">취소</button>
+      <button class="btn" id="okClear">기록 지우기</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="assets/store.js"></script>
+<script src="assets/catalog-ui.js" defer></script>
+<script>
+{
+  /* 메인 별자리: 처음 한 번 선이 이어지며 그려지고, 별을 누르면 설명이 열림 */
+  const STARS = [
+    ['R','대지의 별','만드는 손','직접 만들고 고치고 몸으로 움직일 때 힘이 나요.',62,168,'#ffa15c'],
+    ['I','달빛의 별','탐구하는 눈','궁금한 것을 끝까지 파고들 때 힘이 나요.',108,66,'#6fc3ff'],
+    ['A','무지개 별','상상하는 마음','나만의 방식으로 새로운 것을 표현할 때 힘이 나요.',196,34,'#c79bff'],
+    ['S','햇살의 별','돕는 손길','다른 사람을 돕고 가르칠 때 힘이 나요.',286,92,'#ffd84d'],
+    ['E','불꽃의 별','이끄는 목소리','앞장서서 계획하고 사람들을 이끌 때 힘이 나요.',276,192,'#ff7a8a'],
+    ['C','북극성','지키는 질서','계획대로 꼼꼼하고 정확하게 해낼 때 힘이 나요.',166,214,'#5fe0b8']
+  ];
+  const map = document.getElementById('map');
+  const pts = STARS.map(s => [s[4], s[5]]);
+  const seg = pts.map((p,i) => [p, pts[(i+1)%pts.length]]);
+  map.innerHTML = seg.map((s,i) => {
+    const len = Math.hypot(s[1][0]-s[0][0], s[1][1]-s[0][1]).toFixed(1);
+    return '<line class="link" x1="'+s[0][0]+'" y1="'+s[0][1]+'" x2="'+s[1][0]+'" y2="'+s[1][1]+'" style="--len:'+len+';animation-delay:'+(0.25+i*0.22)+'s"/>';
+  }).join('') + STARS.map((s,i) =>
+    '<g class="node" data-k="'+i+'" tabindex="0" role="button" aria-label="'+s[1]+'" style="animation-delay:'+(0.1+i*0.22)+'s">'+
+    '<circle class="halo" cx="'+s[4]+'" cy="'+s[5]+'" r="22" fill="'+s[6]+'"/>'+
+    '<image class="emb" href="assets/skin/stars/emblem-'+s[0]+'.webp" x="'+(s[4]-17)+'" y="'+(s[5]-17)+'" width="34" height="34"/>'+
+    '<text x="'+s[4]+'" y="'+(s[5] + (s[5]>120 ? 36 : -22))+'" text-anchor="middle">'+s[1]+'</text></g>'
+  ).join('');
+  /* 선택 테두리: 글씨와 별 둘레에 여유를 두고 둥근 상자를 그림 */
+  function frames(){
+    map.querySelectorAll('.node').forEach(g => {
+      let r = g.querySelector('rect.frame');
+      if(r) r.remove();
+      const b = g.getBBox(), pad = 12;
+      r = document.createElementNS('http://www.w3.org/2000/svg','rect');
+      r.setAttribute('class','frame');
+      r.setAttribute('x', b.x - pad); r.setAttribute('y', b.y - pad);
+      r.setAttribute('width', b.width + pad*2); r.setAttribute('height', b.height + pad*2);
+      r.setAttribute('rx', 14);
+      g.insertBefore(r, g.firstChild);
+    });
+  }
+  frames();
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(frames);
+  const info = document.getElementById('starInfo');
+  function pick(k){
+    map.querySelectorAll('.node').forEach(n => n.classList.toggle('sel', +n.dataset.k===k));
+    const s = STARS[k];
+    info.innerHTML = '<div class="sinfo"><img src="assets/skin/stars/star-'+s[0]+'.webp" alt="'+s[1]+' 캐릭터"><div><b style="color:'+s[6]+'">'+s[1]+'</b> <span class="sub small">'+s[2]+'</span><p>'+s[3]+'</p></div></div>';
+  }
+  map.querySelectorAll('.node').forEach(n => {
+    n.addEventListener('click', () => pick(+n.dataset.k));
+    n.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pick(+n.dataset.k); } });
+  });
+
+  const line = document.getElementById('statusLine');
+  const resume = document.getElementById('resumeBtn');
+  function refresh(){
+    const s = Store.load();
+    const answered = s.answers.filter(a => a!==null && a!==undefined).length;
+    const has = answered>0 || s.saved.length>0 || s.path.length>0;
+    resume.classList.toggle('hidden', !has);
+    if(!has){ line.textContent = '이 기기에 저장된 기록이 없어요.'; return; }
+    const parts = [answered<36 ? '검사 '+answered+'/36 진행 중' : '나의 별 검사 완료'];
+    if(s.saved.length) parts.push('담아 둔 직업 '+s.saved.length+'개');
+    line.textContent = '이 기기의 기록: ' + parts.join(', ');
+  }
+  refresh();
+  function go(fresh){
+    try{ sessionStorage.setItem(Store.ENTRY_KEY, String(Date.now())); }catch(e){}
+    location.href = 'app.html' + (fresh ? '#new' : '');
+  }
+  document.getElementById('startBtn').onclick = () => {
+    const any = Store.load().answers.some(a => a!==null && a!==undefined);
+    if(any) Store.ask('처음부터 다시 시작할까요?','진행 중인 검사 답변과 갈래 선택은 새로 시작돼요. 담아 둔 직업은 그대로 남아요.','새로 시작하기',() => go(true));
+    else go(true);
+  };
+  resume.onclick = () => go(false);
+  document.getElementById('catalogBtn').onclick = () => window.openCatalog && window.openCatalog();
+  window.CG_onSave = refresh;
+
+  const modal = document.getElementById('confirmModal');
+  document.getElementById('clearBtn').onclick = () => modal.classList.add('show');
+  document.getElementById('cancelClear').onclick = () => modal.classList.remove('show');
+  modal.onclick = e => { if(e.target===modal) modal.classList.remove('show'); };
+  document.getElementById('okClear').onclick = () => { Store.clearAll(); modal.classList.remove('show'); refresh(); toast('이 기기의 기록을 지웠어요'); };
+  function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200); }
+}
+</script>
+<script>
+  /* 스킨 바꾸기: 어두운 밤하늘 ↔ 눈이 편한 밝은 화면 */
+  (function(){
+    var b = document.getElementById('skinBtn'), root = document.documentElement;
+    function paint(){ var l = root.classList.contains('light'); b.textContent = l ? '🌙 어두운 화면' : '☀️ 밝은 화면'; b.setAttribute('aria-pressed', l); b.title = l ? '밤하늘 스킨으로 바꾸기' : '눈이 편한 밝은 스킨으로 바꾸기'; }
+    b.onclick = function(){ var l = root.classList.toggle('light'); try{ localStorage.setItem('careerStar.skin', l?'light':'dark'); }catch(e){} paint(); };
+    paint();
+  })();
+</script>
+</body>
+</html>

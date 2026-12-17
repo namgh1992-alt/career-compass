@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>온투의 별빛 꿈 나침반 – 나의 별 찾기</title>
+<script>
+  /* 메인 페이지를 거치지 않고 바로 들어오면 메인으로 돌려보냄 */
+  (function(){ var ok=false; try{ ok=!!sessionStorage.getItem('careerStar.entry'); }catch(e){}
+    if(!ok){ location.replace('index.html'); } })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap">
+<script>
+  /* 화면 스킨(어두운/밝은) – 이 기기에만 저장 */
+  (function(){ try{ if(localStorage.getItem('careerStar.skin')==='light') document.documentElement.classList.add('light'); }catch(e){} })();
+</script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" type="image/png" href="assets/skin/ui/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/skin/ui/apple-touch-icon.png">
+</head>
+<body data-view="main">
+<div class="bg" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html" title="메인으로"><img class="logo" src="assets/skin/ui/favicon-64.png" alt="" width="28" height="28"><span class="bt">온투의 별빛 꿈 나침반<small>나다운 길을 가리키는 진로 탐색</small></span></a>
+    <a class="ontumark" href="index.html" title="온투" aria-label="Copyright by 온투"><img class="om-full" src="assets/skin/ontu-mark.webp" alt="Copyright by 온투" width="140" height="28"><img class="om-em" src="assets/skin/ontu-emblem.webp" alt="온투" width="30" height="30"></a>
+    <div class="row" style="flex:0 0 auto">
+      <button class="btn ghost sm hidden" id="starNav">나의 별</button>
+      <button class="btn ghost sm" id="savedNav"><img class="btnic" src="assets/skin/ui/n-bag.webp" alt="">담은 직업 <span id="savedCount">0</span></button>
+    </div>
+  </header>
+  <main id="view"></main>
+  <footer>답변은 이 기기 브라우저에만 저장되고 어디로도 보내지 않아요. <a href="index.html" style="color:var(--sub)">메인에서 기록 지우기</a><p class="ontufoot"><img src="assets/skin/ontu-mark.webp" alt="Copyright by 온투" width="210" height="42"></p></footer>
+</div>
+<div class="toast" id="toast"></div>
+<script src="assets/store.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/prep.js"></script>
+<script src="assets/jobchars.js"></script>
+<script src="assets/gloss-extra.js"></script>
+<script src="assets/vendor/ztd-charts.bundle.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

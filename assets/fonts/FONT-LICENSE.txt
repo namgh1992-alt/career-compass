@@ -1,0 +1,5 @@
+학교안심 시간표 (Hakgyoansim Siganpyo)
+Copyright (c) 2025 by KERIS(한국교육학술정보원).
+교육부, 17개 시도교육청, KERIS가 공동으로 도입한 오픈폰트입니다.
+SIL Open Font License(OFL) 1.1 — 수정·복제·배포 가능, 폰트 파일 단독 유료 판매 금지.
+원본 TTF를 웹용 WOFF2로 변환만 하여 사용했습니다.
