@@ -45,6 +45,18 @@ html.light .pvbox{background:rgba(255,255,255,.95)}
 .pvact{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
 .tip{font-size:calc(14px*var(--fs));color:var(--dim);line-height:1.7;padding-left:1.2em;margin:6px 0 0}
 </style>
+<style>
+/* 활동지 인쇄: 인쇄용 고해상도 그림(200dpi)만 A4 한 장씩 */
+#printArea{display:none}
+#printArea img{display:block;width:210mm;height:297mm;object-fit:contain;page-break-after:always;break-after:page}
+#printArea img:last-child{page-break-after:auto;break-after:auto}
+@page{size:A4;margin:0}
+@media print{
+  html,body{background:#fff!important;margin:0!important;padding:0!important}
+  body.printing > *:not(#printArea){display:none!important}
+  body.printing #printArea{display:block}
+}
+</style>
 </head>
 <body data-view="main" class="teacherpage">
 <div class="bg" aria-hidden="true"></div>
@@ -59,7 +71,7 @@ html.light .pvbox{background:rgba(255,255,255,.95)}
     <p class="sub small">선생님을 위한 자료</p>
     <h1>진로 활동지 5종</h1>
     <p class="sub">앱으로 찾은 결과를 종이 위에 기록하고, 고민하고, 실천으로 이어 가는 활동지예요. 앱의 진행 순서에 맞춰 한 장씩 쓰도록 만들었어요. 모두 A4 한 장이에요.</p>
-    <div class="row" style="margin-top:12px"><a class="btn" href="teacher/sheets/활동지-5종-모음.pdf" download>5종 한 번에 PDF로 받기</a></div>
+    <div class="row" style="margin-top:12px;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="printAll">5종 합본 바로 인쇄</button><a class="btn ghost" href="teacher/sheets/활동지-5종-모음.pdf" download>5종 한 번에 PDF로 받기</a></div>
   </section>
 
   <section class="card">
@@ -89,11 +101,13 @@ html.light .pvbox{background:rgba(255,255,255,.95)}
   <footer>활동지는 학교 수업에서 자유롭게 인쇄해 쓸 수 있어요. 글꼴: 교육부·17개 시도교육청·KERIS 「학교안심 시간표」<p class="ontufoot"><img src="assets/skin/ontu-mark.webp" alt="Copyright by 온투" width="210" height="42"></p></footer>
 </div>
 
+<div id="printArea" aria-hidden="true"></div>
+
 <div class="pv" id="pv" role="dialog" aria-modal="true" aria-labelledby="pvt">
   <div class="pvbox">
     <div class="pvhead"><h2 id="pvt"></h2><button class="btn ghost sm" id="pvx" aria-label="미리보기 닫기">닫기</button></div>
     <div class="pvscroll"><img id="pvimg" alt=""></div>
-    <div class="pvact"><a class="btn" id="pvdl" download>PDF로 다운로드</a></div>
+    <div class="pvact" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="pvprint">이 활동지 인쇄</button><a class="btn ghost" id="pvdl" download>PDF로 다운로드</a></div>
   </div>
 </div>
 
@@ -113,13 +127,30 @@ html.light .pvbox{background:rgba(255,255,255,.95)}
   }).join('');
   var pv = document.getElementById('pv'), last = null;
   function open(i){
-    var s = S[i]; last = document.activeElement;
+    var s = S[i]; cur = i; last = document.activeElement;
     document.getElementById('pvt').textContent = s[1]+' · '+s[2];
     var img = document.getElementById('pvimg'); img.src = base+s[0]+'.webp'; img.alt = s[2]+' 전체 미리보기';
     var dl = document.getElementById('pvdl'); dl.href = base+s[0]+'.pdf'; dl.setAttribute('download','별빛꿈나침반-활동지'+s[0]+'.pdf');
-    dl.textContent = s[1]+' PDF로 다운로드';
+    dl.textContent = s[1]+' PDF로 다운로드'; document.getElementById('pvprint').textContent = s[1]+' 인쇄';
     pv.classList.add('show'); document.getElementById('pvx').focus();
   }
+  /* 인쇄: 버튼을 누르면 인쇄용 그림을 불러온 뒤 인쇄 창을 열어요 */
+  var PA = document.getElementById('printArea'), cur = 0, busy = false;
+  function printSheets(list, btn){
+    if(busy) return; busy = true;
+    var label = btn.textContent; btn.textContent = '인쇄 준비 중…'; btn.disabled = true;
+    PA.innerHTML = list.map(function(i){ return '<img alt="" src="teacher/sheets/print/page'+(i+1)+'.webp">'; }).join('');
+    var imgs = [].slice.call(PA.querySelectorAll('img'));
+    Promise.all(imgs.map(function(im){ return im.complete ? Promise.resolve() : new Promise(function(r){ im.onload = im.onerror = r; }); })).then(function(){
+      document.body.classList.add('printing');
+      setTimeout(function(){
+        window.print();
+        setTimeout(function(){ document.body.classList.remove('printing'); PA.innerHTML = ''; btn.textContent = label; btn.disabled = false; busy = false; }, 500);
+      }, 60);
+    });
+  }
+  document.getElementById('printAll').onclick = function(){ printSheets([0,1,2,3,4], this); };
+  document.getElementById('pvprint').onclick = function(){ printSheets([cur], this); };
   function close(){ pv.classList.remove('show'); if(last) last.focus(); }
   grid.addEventListener('click', function(e){ var b = e.target.closest('.wsc'); if(b) open(+b.dataset.i); });
   document.getElementById('pvx').onclick = close;
