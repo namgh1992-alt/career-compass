@@ -21,7 +21,7 @@ function bg(t){ const s=String(t).replace(/[^가-힣A-Za-z0-9]/g,''), o=new Set(
 function same(a,b){ const A=bg(a),B=bg(b); if(A.size<3||B.size<3) return a===b; let n=0; A.forEach(x=>{ if(B.has(x)) n++; }); return n/Math.min(A.size,B.size) >= 0.5; }
 function prepList(id, lv, d){
   const j = D.jobs[id], c = D.cards[id], fam = id.slice(0,3), subj = subjAt(c[3], lv), items = [];
-  const P = PREPD[fam+'|'+j[2]], k = {e:0,m:1,h:2}[lv];
+  const P = PREPD[id] || PREPD[fam+'|'+j[2]], k = {e:0,m:1,h:2}[lv];
   if(d && j[8]) d[lv].split(/,\s*/).slice(0,2).forEach(t => items.push(t));
   if(P) P[k].forEach(t => items.push(t));
   const wp = c[1].split(/\s*,\s*/)[0].trim();

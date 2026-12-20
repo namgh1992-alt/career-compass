@@ -644,7 +644,7 @@ function sameAct(a,b){ var A=bgr(a),B=bgr(b); if(A.n<3||B.n<3) return a===b; var
 function prepList(id, lv, d){
   /* 직업별 준비: 대표 직업 정보 → 소분류별 조사 활동 → 이 직업의 실제 일·일터·진입 경로 → 직업군 활동 → 관련 교과 (뜻이 겹치는 활동은 하나만) */
   var j = D.jobs[id], c = card(id), fam = id.slice(0,3), subj = subjAt(c[3], lv), items = [];
-  var P = (window.CAREER_PREP||{})[fam+'|'+j[2]], k = {e:0,m:1,h:2}[lv];
+  var PR = window.CAREER_PREP||{}, P = PR[id] || PR[fam+'|'+j[2]], k = {e:0,m:1,h:2}[lv];
   if(d && j[8]) d[lv].split(/,\s*/).slice(0,2).forEach(function(t){ items.push(t); });
   if(P) P[k].forEach(function(t){ items.push(t); });
   var wp = c[1].split(/\s*,\s*/)[0].trim();
