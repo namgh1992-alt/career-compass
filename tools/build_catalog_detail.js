@@ -84,6 +84,8 @@ if (fs.existsSync(CNF)) {
   // 이름은 비슷하지만 실제로는 다른 일이라 연결하지 않는 직업
   const SKIP = new Set(['F05-05','F06-18','F08-28','F10-04','F13-12','F16-16','F16-28','F18-17','F22-27','F25-10','F30-23','F39-26','F40-14','F43-04','F45-06','F45-15','F47-28','F50-25','F51-03']);
   // 사람이 살펴본 추가 연결표(세부 직업 → 상위 직업)
+  /* 커리어넷 직업을 바탕으로 추가한 직업(이름만 쉽게 바꿈)은 같은 직업으로 연결 */
+  const OWNSET = new Set(fs.existsSync(__dirname+'/data/careernet-own.txt') ? fs.readFileSync(__dirname+'/data/careernet-own.txt','utf8').split('\n').filter(l=>/^F\d\d-\d\d/.test(l)).map(l=>l.slice(0,6)) : []);
   const EXTRA = {}, byNm = {};
   for (const [k, j] of Object.entries(CN.jobs)) byNm[j.nm] = k;
   const EXF = ''+__dirname+'/../tools/data/careernet-extra-map.txt';
@@ -96,6 +98,7 @@ if (fs.existsSync(CNF)) {
       if (!k && rel[x]) { k = rel[x]; how = 'near'; }
       if (!k && x.length >= 3) for (const [y, kk] of Object.entries(exact)) if (y.length >= 3 && x.endsWith(y) && x.length - y.length <= 3) { k = kk; how = 'near'; break; }
       if (how === 'near' && EXTRA[id]) k = EXTRA[id];
+      if (OWNSET.has(id) && EXTRA[id]) { k = EXTRA[id]; how = 'own'; }
       if (!k && EXTRA[id]) { k = EXTRA[id]; how = 'near'; }
       if (!k || (how === 'near' && SKIP.has(id) && !EXTRA[id])) continue;
       pool[k] = pool[k] || slim(CN.jobs[k]); e.cn = [k, how]; how === 'own' ? own++ : near++;
